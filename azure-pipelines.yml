@@ -1,7 +1,7 @@
 trigger:
   branches:
     include:
-      - "*"
+      - main
 
 variables:
 - group: HomeManager
@@ -20,7 +20,9 @@ steps:
     echo "Adding GitHub remote..."
     git remote add github https://cjohn281:$(github_pat)@github.com/cjohn281/HomeManager_API.git
 
+    echo "Pushing main branch to GitHub..."
+    git push github main
 
-    echo "Mirroring all branches and tags to GitHub..."
-    git push --mirror github
-  displayName: "Mirror Azure DevOps repo to GitHub"
+    echo "Pushing tags to GitHub..."
+    git push github --tags
+  displayName: "Push main branch to GitHub"
