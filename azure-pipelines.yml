@@ -1,0 +1,22 @@
+trigger:
+  branches:
+    include:
+      - "*"
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- checkout: self
+  persistCredentials: true
+
+- script: |
+    git config user.email "azuredevops@mirror"
+    git config user.name "Azure DevOps Mirror Bot"
+
+    echo "Adding GitHub remote..."
+    git remote add github https://$(github_pat)@github.com/cjohn281/HomeManager_API.git
+
+    echo "Mirroring all branches and tags to GitHub..."
+    git push --mirror github
+  displayName: "Mirror Azure DevOps repo to GitHub"
