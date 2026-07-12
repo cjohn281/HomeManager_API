@@ -18,6 +18,9 @@ steps:
     git config user.email "azuredevops@mirror"
     git config user.name "Azure DevOps Mirror Bot"
 
+    echo "Creating local main branch..."
+    git checkout -B main
+
     echo "Adding GitHub remote..."
     git remote add github https://cjohn281:$(github_pat)@github.com/cjohn281/HomeManager_API.git
 
