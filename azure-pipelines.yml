@@ -3,6 +3,9 @@ trigger:
     include:
       - "*"
 
+variables:
+- group: HomeManager
+
 pool:
   vmImage: ubuntu-latest
 
