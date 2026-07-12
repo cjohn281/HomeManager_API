@@ -12,6 +12,7 @@ pool:
 steps:
 - checkout: self
   persistCredentials: true
+  fetchDepth: 0
 
 - script: |
     git config user.email "azuredevops@mirror"
